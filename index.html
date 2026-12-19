@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="藍白小鎮-淡大店：位於淡江大學商學館／商管大樓旁的校園咖啡廳。主打清新藍白風格、自助式點餐、輕食套餐、手做飲品、義式咖啡與採收互動兌換體驗。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:title" content="藍白小鎮-淡大店｜校園咖啡與採收體驗">
+  <meta property="og:description" content="從藍白小鎮的空間故事、組合優惠套餐與菜單，到咖啡採收互動遊戲與三款咖啡豆兌換。">
+  <meta property="og:image" content="assets/hero.jpg">
+  <title>藍白小鎮-淡大店｜校園咖啡與採收體驗</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <div class="brand-group">
+        <a class="brand" href="#intro">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span>藍白小鎮-淡大店</span>
+        </a>
+        <button type="button" class="brand__info-btn" data-open-drawer aria-controls="store-drawer">門市資訊</button>
+      </div>
+      <nav class="site-nav" aria-label="主要導覽">
+        <a class="nav-link" href="#intro" aria-current="page">認識小鎮</a>
+        <a class="nav-link" href="#combos">優惠套餐</a>
+        <a class="nav-link" href="#menu">店內菜單</a>
+        <a class="nav-link" href="#game-scene">採收遊戲</a>
+        <a class="nav-link" href="#beans">兌換咖啡</a>
+        <a class="balance-pill" href="redeem.html" aria-label="前往兌換頁面查看目前可兌換餘額">
+          <span>可兌換</span>
+          <strong class="tabular-nums" data-balance>0</strong>
+          <span>元</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 情境 1：主題認識藍白小鎮（滿版大圖） -->
+    <section id="intro" class="scene scene--hero" aria-labelledby="hero-title">
+      <picture>
+        <source media="(max-width: 730px)" srcset="assets/sunlit-coffee.jpg">
+        <img
+          class="scene__bg"
+          src="assets/hero.jpg"
+          alt="剛烘好的咖啡豆在冷卻盤裡攪拌，一道暖光斜照進來"
+          width="1600"
+          height="1000"
+        >
+      </picture>
+      <div class="scene__scrim" aria-hidden="true"></div>
+      <div class="scene__content">
+        <div class="hero__meta">
+          <span class="status-badge" data-store-status>營業狀態確認中</span>
+          <span data-store-status-detail>週一至五 10:00–18:00｜週六 11:00–17:00</span>
+          <span>評價 4.6 / 5（285 則評論）</span>
+        </div>
+        <p class="eyebrow">淡江大學商學館／商管大樓旁</p>
+        <h1 id="hero-title">校園一隅的藍白休憩，<br>空堂也能慢慢喝。</h1>
+        <p class="hero__lead">主打清新藍白風格、木色餐桌與後方小沙發，還有適合放空的戶外座位。採櫃台自助式點餐、叫號取餐，內用外帶或帶筆電短暫辦公都很自在。</p>
+        <div class="btn-row">
+          <a class="btn-primary" href="#combos">探索套餐與菜單 ↓</a>
+          <button type="button" class="btn-secondary" data-open-drawer aria-controls="store-drawer">查看門市資訊</button>
+        </div>
+        <a class="scroll-cue" href="#combos">向下滑動，依序逛完藍白小鎮 ↓</a>
+      </div>
+    </section>
+
+    <!-- 情境 2：組合優惠套餐（滿版留白雙欄大圖） -->
+    <section id="combos" class="scene scene--surface" aria-labelledby="combos-title">
+      <div class="wrap">
+        <div class="scene__header">
+          <div>
+            <p class="eyebrow">組合優惠套餐</p>
+            <h2 id="combos-title">空堂來一份剛好的搭配</h2>
+            <p class="scene__lead-dark">現做輕食搭配嚴選紅茶或美式咖啡，不用想太久，點好叫號就能坐下來休息。</p>
+          </div>
+          <a class="btn-secondary" href="#menu">往下看完整飲品菜單 ↓</a>
+        </div>
+
+        <div class="combo-split">
+          <div class="combo-split__media">
+            <img
+              src="assets/brewing.jpg"
+              alt="木桌上剛沖完的手沖咖啡與一個陶杯"
+              width="1200"
+              height="900"
+            >
+          </div>
+          <ul class="combo-stack">
+            <li class="combo-card">
+              <div>
+                <p class="bean-card__eyebrow">套餐立牌 01</p>
+                <h3 class="combo-card__title">好多起司酪梨雞胸堡</h3>
+                <p class="combo-card__desc">附咖啡或紅茶（可加價升級飲料）</p>
+              </div>
+              <p class="combo-card__price tabular-nums">NT$99</p>
+            </li>
+            <li class="combo-card">
+              <div>
+                <p class="bean-card__eyebrow">套餐立牌 02</p>
+                <h3 class="combo-card__title">藍白小鎮｜滿滿起司牛肉捲（BEEF ROLL）</h3>
+                <p class="combo-card__desc">附嚴選紅茶或美式咖啡</p>
+              </div>
+              <p class="combo-card__price tabular-nums">NT$139</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 情境 2.5：靜態圖文片刻（不使用輪播） -->
+    <section id="photo-story" class="scene scene--story" aria-labelledby="photo-story-title">
+      <div class="wrap">
+        <div class="scene__header">
+          <div>
+            <p class="eyebrow">咖啡日常的光影</p>
+            <h2 id="photo-story-title">從空間到手作，一眼看見小鎮節奏</h2>
+            <p class="scene__lead-dark">把空間、沖煮與飲品片刻放在同一頁，依序瀏覽即可，不需要自動輪播。</p>
+          </div>
+        </div>
+
+        <div class="photo-story-grid">
+          <figure class="photo-story__item photo-story__item--wide">
+            <img
+              src="assets/cafe-exterior.jpeg"
+              alt="戶外座位與咖啡館外觀，午後行人從旁經過"
+              width="2304"
+              height="1728"
+              loading="lazy"
+            >
+            <figcaption>午後座位｜讓空堂休息也有一個安靜角落</figcaption>
+          </figure>
+
+          <figure class="photo-story__item">
+            <img
+              src="assets/coffee-barista.jpeg"
+              alt="咖啡師專注地在吧台手沖咖啡"
+              width="2304"
+              height="1728"
+              loading="lazy"
+            >
+            <figcaption>吧台手作｜每杯咖啡都從細心的準備開始</figcaption>
+          </figure>
+
+          <figure class="photo-story__item photo-story__item--half">
+            <img
+              src="assets/espresso-pour.jpeg"
+              alt="義式咖啡機正在萃取一杯濃縮咖啡"
+              width="2304"
+              height="1728"
+              loading="lazy"
+            >
+            <figcaption>義式萃取｜濃縮落入杯中，時間剛剛好</figcaption>
+          </figure>
+
+          <figure class="photo-story__item photo-story__item--half">
+            <img
+              src="assets/latte-top.jpeg"
+              alt="木桌上的拉花拿鐵、餅乾與咖啡豆"
+              width="2304"
+              height="1728"
+              loading="lazy"
+            >
+            <figcaption>飲品片刻｜咖啡、書與一段不急的時間</figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 情境 3：店內飲品與咖啡菜單（獨立滿版） -->
+    <section id="menu" class="scene scene--alt" aria-labelledby="menu-title">
+      <div class="wrap">
+        <div class="scene__header">
+          <div>
+            <p class="eyebrow">門市點餐參考</p>
+            <h2 id="menu-title">店內用餐菜單</h2>
+            <p class="scene__lead-dark">單位：新台幣（NT$）｜櫃台自助點餐・叫號取餐・用畢自行回收餐具。</p>
+          </div>
+          <div class="menu-tabs" role="group" aria-label="篩選店內菜單分類" style="margin-top:0;">
+            <button type="button" class="filter-btn is-active" data-menu-tab="all" aria-pressed="true">全部飲品</button>
+            <button type="button" class="filter-btn" data-menu-tab="beverage" aria-pressed="false">藍白手做飲品</button>
+            <button type="button" class="filter-btn" data-menu-tab="coffee" aria-pressed="false">義式現磨咖啡</button>
+          </div>
+        </div>
+
+        <div class="menu-columns" style="margin-top:0;">
+          <div class="menu-group" data-menu-group="beverage" style="margin-top:0;">
+            <div class="menu-group__header">
+              <h3 class="menu-group__title">藍白手做飲品</h3>
+              <span class="menu-group__sub">Beverage</span>
+            </div>
+            <table class="menu-table" aria-label="藍白手做飲品價目表">
+              <tbody>
+                <tr>
+                  <td><span class="menu-item__name">嚴選紅茶</span><span class="menu-item__en">House Black Tea</span></td>
+                  <td class="menu-item__price">65</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">鮮奶茶</span><span class="menu-item__en">House Milk Tea</span></td>
+                  <td class="menu-item__price">85</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">天然花草茶</span><span class="menu-item__en">Herbal Tea</span></td>
+                  <td class="menu-item__price">85</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">法式香草奶茶</span><span class="menu-item__en">Vanilla Milk Tea</span></td>
+                  <td class="menu-item__price">90</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">抹茶歐蕾</span><span class="menu-item__en">Matcha Oulei</span></td>
+                  <td class="menu-item__price">90</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">經典巧克力歐蕾</span><span class="menu-item__en">Classic Chocolate Oulei</span></td>
+                  <td class="menu-item__price">90</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">金莎巧克力歐蕾</span><span class="menu-item__en">Hazelnut Chocolate Oulei</span></td>
+                  <td class="menu-item__price">90</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">黑森林巧克力歐蕾</span><span class="menu-item__en">Blackberry Chocolate Oulei</span></td>
+                  <td class="menu-item__price">90</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="menu-group" data-menu-group="coffee" style="margin-top:0;">
+            <div class="menu-group__header">
+              <h3 class="menu-group__title">義式現磨咖啡</h3>
+              <span class="menu-group__sub">Freshly Ground Coffee</span>
+            </div>
+            <table class="menu-table" aria-label="義式現磨咖啡價目表">
+              <tbody>
+                <tr>
+                  <td><span class="menu-item__name">義式濃縮</span><span class="menu-item__en">Expresso</span></td>
+                  <td class="menu-item__price">65</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">美式咖啡</span><span class="menu-item__en">Americano</span></td>
+                  <td class="menu-item__price">65</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">維也納咖啡</span><span class="menu-item__en">Café Viennese</span></td>
+                  <td class="menu-item__price">85</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">拿鐵咖啡</span><span class="menu-item__en">Café Latte</span></td>
+                  <td class="menu-item__price">85</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">卡布奇諾</span><span class="menu-item__en">Cappuccino</span></td>
+                  <td class="menu-item__price">85</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">榛果拿鐵</span><span class="menu-item__en">Hazelnut Latte</span></td>
+                  <td class="menu-item__price">95</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">焦糖瑪奇朵</span><span class="menu-item__en">Café Macchiato</span></td>
+                  <td class="menu-item__price">95</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">香草拿鐵</span><span class="menu-item__en">Vanilla Latte</span></td>
+                  <td class="menu-item__price">95</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">蜂蜜拿鐵</span><span class="menu-item__en">Honey Latte</span></td>
+                  <td class="menu-item__price">95</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">煉乳拿鐵</span><span class="menu-item__en">Café Latte With Condensed Milk</span></td>
+                  <td class="menu-item__price">95</td>
+                </tr>
+                <tr>
+                  <td><span class="menu-item__name">藍白特調咖啡奶茶</span><span class="menu-item__en">Café in Milk Tea</span></td>
+                  <td class="menu-item__price">95</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p class="menu-note">※ 以上品項與價格依店內實拍菜單立牌整理；實際供應與價格以淡大店現場公告為準。</p>
+      </div>
+    </section>
+
+    <!-- 情境 4：互動採收遊戲（滿版大圖情境） -->
+    <section id="game-scene" class="scene scene--photo" aria-labelledby="game-promo-title">
+      <img
+        class="scene__bg"
+        src="assets/coffee-farm.jpeg"
+        alt="咖啡莊園的梯田與採收咖啡果實的農務情景"
+        width="2304"
+        height="1728"
+      >
+      <div class="scene__scrim scene__scrim--soft" aria-hidden="true"></div>
+      <div class="scene__content">
+        <p class="eyebrow">互動體驗</p>
+        <h2 id="game-promo-title">從莊園採收，一路送到藍白小鎮</h2>
+        <p class="scene__lead">玩一場 60 秒的咖啡採收與路線運送小遊戲，手摘熟成紅果、裝滿貨車並穿越迷宮送達淡大店。每局最高可累積 200 元，直接帶到兌換頁模擬兌換三款咖啡豆。</p>
+        <div class="scene__steps" aria-label="遊戲流程">
+          <span>01. 手摘成熟果實與接豆</span>
+          <span>→</span>
+          <span>02. 裝車運送至淡大店</span>
+          <span>→</span>
+          <span>03. 累積金額兌換咖啡豆</span>
+        </div>
+        <div class="btn-row">
+          <a class="btn-primary" href="game.html">進入採收遊戲</a>
+          <a class="btn-secondary" href="#beans">先看看三款咖啡豆 ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 情境 5：訂購與兌換三組合咖啡（獨立滿版） -->
+    <section id="beans" class="scene scene--surface scene--beans" aria-labelledby="beans-title">
+      <div class="wrap">
+        <div class="scene__header">
+          <div>
+            <p class="eyebrow">訂購與遊戲兌換</p>
+            <h2 id="beans-title">三款本週精選咖啡豆</h2>
+            <p class="scene__lead-dark">每包 200 克。按平常喝咖啡的方式篩選，也可以用採收遊戲累積的餘額直接前往模擬兌換。</p>
+          </div>
+          <a class="btn-primary" href="redeem.html">前往兌換頁（餘額 <span class="tabular-nums" data-balance>0</span> 元）</a>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="依喝法挑選咖啡豆" style="margin-top:0;">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">全部豆款</button>
+          <button type="button" class="filter-btn" data-filter="latte" aria-pressed="false">加牛奶拿鐵</button>
+          <button type="button" class="filter-btn" data-filter="pour-over" aria-pressed="false">清爽手沖</button>
+          <button type="button" class="filter-btn" data-filter="beginner" aria-pressed="false">首次單品</button>
+        </div>
+        <p id="filter-status" class="filter-status" aria-live="polite">顯示本週全部 3 款咖啡豆（每包 200 克）。</p>
+
+        <ul class="bean-grid">
+          <li class="bean-card" data-fit="latte">
+            <div>
+              <span class="bean-card__badge">為你推薦</span>
+              <p class="bean-card__eyebrow">中深焙・綜合豆</p>
+              <h3 class="bean-card__title">小鎮日常｜綜合豆</h3>
+              <p class="bean-card__notes">堅果、黑巧克力、焦糖・中深焙</p>
+              <p class="bean-card__fit">適合喝法：加牛奶做拿鐵</p>
+            </div>
+            <div class="bean-card__footer">
+              <div>
+                <p class="bean-card__price tabular-nums">NT$380</p>
+                <p class="bean-card__weight">每包 200 克</p>
+              </div>
+              <a class="btn-secondary" href="redeem.html?bean=daily-blend">訂購／兌換</a>
+            </div>
+          </li>
+
+          <li class="bean-card" data-fit="pour-over">
+            <div>
+              <span class="bean-card__badge">為你推薦</span>
+              <p class="bean-card__eyebrow">淺焙・單品豆</p>
+              <h3 class="bean-card__title">衣索比亞 耶加雪菲</h3>
+              <p class="bean-card__notes">茉莉花、檸檬、紅茶・淺焙</p>
+              <p class="bean-card__fit">適合喝法：喜歡花香與清爽果酸的手沖</p>
+            </div>
+            <div class="bean-card__footer">
+              <div>
+                <p class="bean-card__price tabular-nums">NT$480</p>
+                <p class="bean-card__weight">每包 200 克</p>
+              </div>
+              <a class="btn-secondary" href="redeem.html?bean=yirgacheffe">訂購／兌換</a>
+            </div>
+          </li>
+
+          <li class="bean-card" data-fit="beginner">
+            <div>
+              <span class="bean-card__badge">為你推薦</span>
+              <p class="bean-card__eyebrow">中焙・單品豆</p>
+              <h3 class="bean-card__title">哥倫比亞 薇拉</h3>
+              <p class="bean-card__notes">蘋果、蔗糖、牛奶巧克力・中焙</p>
+              <p class="bean-card__fit">適合喝法：第一次挑單品豆</p>
+            </div>
+            <div class="bean-card__footer">
+              <div>
+                <p class="bean-card__price tabular-nums">NT$420</p>
+                <p class="bean-card__weight">每包 200 克</p>
+              </div>
+              <a class="btn-secondary" href="redeem.html?bean=colombia-huila">訂購／兌換</a>
+            </div>
+          </li>
+        </ul>
+
+        <div class="combo-split" style="margin-top:2.25rem;">
+          <div class="combo-split__media">
+            <img
+              src="assets/beans-scoop.jpg"
+              alt="量勺與麻布袋裡的咖啡豆放在灰色檯面上"
+              width="1200"
+              height="900"
+            >
+          </div>
+          <div>
+            <h3 style="font-family:var(--font-serif);font-size:1.35rem;margin-bottom:0.75rem;">怎麼挑這一包</h3>
+            <ul class="guide-list" style="margin-top:0;">
+              <li>喜歡加牛奶，從中深焙的「小鎮日常｜綜合豆」開始。</li>
+              <li>喜歡清爽的果酸，選淺焙的「衣索比亞 耶加雪菲」。</li>
+              <li>想試一款風味均衡的單品豆，選中焙的「哥倫比亞 薇拉」。</li>
+            </ul>
+            <p class="info-note">※ 三款咖啡豆的訂購與兌換皆為瀏覽器模擬練習，不會實際扣款。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 門市資訊 -->
+    <section id="store-info" class="store-section" aria-labelledby="store-info-title">
+      <div class="wrap">
+        <div class="beans__header">
+          <h2 id="store-info-title">門市資訊</h2>
+          <button type="button" class="btn-secondary" data-open-drawer aria-controls="store-drawer">開啟側邊完整資訊</button>
+        </div>
+
+        <div class="store-grid">
+          <article class="info-panel">
+            <h3 class="info-panel__title">基本資訊與營業狀態</h3>
+            <dl class="info-list">
+              <div>
+                <dt>地址</dt>
+                <dd>251 新北市淡水區中興里英專路 151 號（淡江大學內、商學館／商管大樓旁）</dd>
+              </div>
+              <div>
+                <dt>電話</dt>
+                <dd><a href="tel:0226231061">02 2623 1061</a></dd>
+              </div>
+              <div>
+                <dt>營業時間</dt>
+                <dd>週一至週五 10:00–18:00；週六 11:00–17:00；週日公休</dd>
+              </div>
+              <div>
+                <dt>評價與粉專</dt>
+                <dd>4.6 / 5（285 則評論）・<a href="https://www.facebook.com/sidibousaidtaiwan" target="_blank" rel="noopener noreferrer">Facebook 粉絲專頁（sidibousaidtaiwan）</a></dd>
+              </div>
+            </dl>
+            <p class="info-note">※ 部分舊食記曾提過平日較早開門，實際營業時段以官方粉專公告為準。</p>
+          </article>
+
+          <article class="info-panel">
+            <h3 class="info-panel__title">餐點、服務與空間特色</h3>
+            <dl class="info-list">
+              <div>
+                <dt>點餐與回收</dt>
+                <dd>採櫃台自助式點餐、叫號取餐，用餐後需自行將餐具放到回收處。</dd>
+              </div>
+              <div>
+                <dt>品項與價格印象</dt>
+                <dd>網評與食記提到有咖啡、早餐、甜點與每日小蛋糕／起司蛋糕活動（舊食記提及單價約 70 元起、中價位）。</dd>
+              </div>
+              <div>
+                <dt>座位與環境</dt>
+                <dd>木色餐桌搭配後方小沙發區，另有戶外座位適合空堂或下課休憩（雨天戶外較不便）。</dd>
+              </div>
+              <div>
+                <dt>其他紀錄</dt>
+                <dd>可外帶、可內用、適合辦公。</dd>
+              </div>
+            </dl>
+            <p class="info-note">※ 店內套餐、手做飲品與義式咖啡品項請見上方「<a href="#combos">組合優惠套餐</a>」與「<a href="#menu">店內用餐菜單</a>」。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>藍白小鎮-淡大店｜淡江大學商學館／商管大樓旁</p>
+      <p class="site-footer__meta">
+        照片來源：hero.jpg by <a href="https://www.pexels.com/photo/silver-steel-tube-on-brown-textile-4820676/" target="_blank" rel="noopener noreferrer">cottonbro studio</a>（Pexels）、sunlit-coffee.jpg by <a href="https://unsplash.com/photos/a-steaming-mug-on-a-sunlit-wooden-surface-Di2oDZKW2es" target="_blank" rel="noopener noreferrer">Barney Goodman</a>（Unsplash）、brewing.jpg by <a href="https://www.pexels.com/photo/pour-over-coffee-with-ceramic-mug-on-wooden-table-29498509/" target="_blank" rel="noopener noreferrer">israyosoy</a>（Pexels）、beans-scoop.jpg by <a href="https://unsplash.com/photos/a-scoop-full-of-coffee-beans-next-to-a-sack-of-coffee-beans-Qx_S2YE5I1o" target="_blank" rel="noopener noreferrer">Sergey Kotenev</a>（Unsplash）。新增的咖啡日常與莊園圖像由 Gemini 生成。
+      </p>
+    </div>
+  </footer>
+
+  <!-- Store Side Drawer -->
+  <div id="store-drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="store-drawer" class="drawer" aria-hidden="true" aria-labelledby="drawer-title">
+    <div class="drawer__header">
+      <div>
+        <h2 id="drawer-title" class="drawer__title">藍白小鎮-淡大店</h2>
+        <div class="hero__meta" style="margin-top: 0.35rem; margin-bottom: 0;">
+          <span class="status-badge" data-store-status>營業狀態確認中</span>
+          <span>4.6 / 5（285 則）</span>
+        </div>
+      </div>
+      <button id="store-drawer-close" type="button" class="drawer__close" aria-label="關閉門市資訊面板">×</button>
+    </div>
+    <div class="drawer__body">
+      <div class="drawer__section">
+        <h3>簡介</h3>
+        <p>位於淡江大學校園內（商管大樓／商學館旁）的校園咖啡廳，主打清新藍白建築風格、自助式點餐與平價飲品／甜點。</p>
+      </div>
+      <div class="drawer__section">
+        <h3>基本資訊</h3>
+        <dl class="info-list">
+          <div><dt>地址</dt><dd>251 新北市淡水區中興里英專路 151 號（淡江大學內、商學館／商管大樓旁）</dd></div>
+          <div><dt>電話</dt><dd><a href="tel:0226231061">02 2623 1061</a></dd></div>
+          <div><dt>營業時間</dt><dd>週一至週五 10:00–18:00；週六 11:00–17:00；週日公休<br><span style="color:var(--color-muted);font-size:0.82rem;">實際以粉專公告為準（部分舊食記曾提過平日較早開門）</span></dd></div>
+          <div><dt>官方粉專</dt><dd><a href="https://www.facebook.com/sidibousaidtaiwan" target="_blank" rel="noopener noreferrer">Facebook（sidibousaidtaiwan）</a></dd></div>
+        </dl>
+      </div>
+      <div class="drawer__section">
+        <h3>餐點、服務與空間特色</h3>
+        <dl class="info-list">
+          <div><dt>點餐與回收</dt><dd>採櫃台自助式點餐、叫號取餐，用餐後需自行將餐具放到回收處。</dd></div>
+          <div><dt>座位與環境</dt><dd>木色餐桌搭配後方小沙發區，另有戶外座位適合空堂或下課休憩，不過下雨天戶外較不便。</dd></div>
+          <div><dt>其他紀錄</dt><dd>第三方平台標註可外帶、可內用、適合辦公。</dd></div>
+        </dl>
+      </div>
+      <div class="drawer__section btn-row">
+        <a class="btn-primary" href="game.html">玩採收遊戲</a>
+        <a class="btn-secondary" href="redeem.html">兌換咖啡豆</a>
+      </div>
+    </div>
+  </aside>
+
+  <script src="store.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

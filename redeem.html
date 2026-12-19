@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="藍白小鎮-淡大店咖啡豆兌換頁：使用採收遊戲累積的金額，模擬兌換本週三款精選 200 克咖啡豆。">
+  <title>兌換咖啡豆｜藍白小鎮-淡大店</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span>藍白小鎮-淡大店</span>
+        </a>
+        <button type="button" class="brand__info-btn" data-open-drawer aria-controls="store-drawer">門市資訊</button>
+      </div>
+      <nav class="site-nav" aria-label="主要導覽">
+        <a class="nav-link" href="index.html">品牌首頁</a>
+        <a class="nav-link" href="index.html#menu">店內菜單</a>
+        <a class="nav-link" href="game.html">採收遊戲</a>
+        <a class="nav-link" href="redeem.html" aria-current="page">兌換咖啡</a>
+        <a class="balance-pill" href="redeem.html" aria-label="目前可兌換餘額">
+          <span>可兌換</span>
+          <strong class="tabular-nums" data-balance>0</strong>
+          <span>元</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="wrap page-hero__inner">
+        <div>
+          <p class="eyebrow">咖啡豆兌換</p>
+          <h1 class="page-title">以採收金額兌換本週豆單</h1>
+          <p class="page-hero__lead">使用你在採收與運送小遊戲中累積的金額，選擇任一款 200 克咖啡豆進行模擬兌換。本頁為前端練習模式，資料僅顯示於本機瀏覽器，不會實際扣款或外傳。</p>
+        </div>
+        <a class="btn-secondary" href="game.html">返回採收遊戲累積金額</a>
+      </div>
+    </section>
+
+    <section class="wrap redeem-section" aria-labelledby="redeem-list-title">
+      <div class="balance-banner">
+        <div>
+          <p style="font-size:0.8125rem;color:var(--color-muted);font-weight:700;">目前可兌換餘額</p>
+          <p class="balance-banner__amount tabular-nums"><span data-balance>0</span> 元</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn-primary" href="game.html">再玩一局累積</a>
+        </div>
+      </div>
+
+      <h2 id="redeem-list-title" style="font-size:1.65rem;margin-bottom:0.35rem;">本週可兌換咖啡豆（每包 200 克）</h2>
+      <p style="font-size:0.92rem;color:var(--color-muted);">餘額足夠時，點選「選擇此豆款」即可帶入下方模擬兌換表單。</p>
+
+      <ul id="redeem-bean-grid" class="bean-grid" style="margin-top:1.15rem;">
+        <!-- 由 redeem.js 動態渲染 -->
+      </ul>
+
+      <section id="order-section" class="order-section" aria-labelledby="order-title">
+        <div class="beans__header">
+          <div>
+            <h2 id="order-title" style="font-size:1.55rem;">模擬兌換表單</h2>
+            <p style="font-size:0.875rem;color:var(--color-muted);margin-top:0.25rem;">可選擇淡大店門市取貨或填寫收件地址；此流程僅供網頁模擬展示。</p>
+          </div>
+          <span class="status-badge">模擬練習模式</span>
+        </div>
+
+        <form id="order-form" class="order-form">
+          <div class="field">
+            <label for="order-bean">選擇兌換咖啡豆（每包 200 克）</label>
+            <select id="order-bean" required>
+              <option value="daily-blend">小鎮日常｜綜合豆 — NT$380</option>
+              <option value="colombia-huila">哥倫比亞 薇拉 — NT$420</option>
+              <option value="yirgacheffe">衣索比亞 耶加雪菲 — NT$480</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="order-name">取貨／收件姓名</label>
+            <input id="order-name" type="text" required placeholder="例如：王小明">
+          </div>
+
+          <div class="field">
+            <label for="order-phone">聯絡電話</label>
+            <input id="order-phone" type="tel" required placeholder="例如：0912-345-678">
+          </div>
+
+          <div class="field">
+            <label for="order-address">取貨方式或收件地址</label>
+            <input id="order-address" type="text" required placeholder="例如：淡大店門市取貨（商管大樓旁）">
+          </div>
+
+          <div class="order-form__footer">
+            <p id="order-hint" class="order-hint">請先透過採收遊戲累積足夠金額後送出兌換。</p>
+            <button id="submit-order-btn" type="submit" class="btn-primary">送出模擬兌換單</button>
+          </div>
+        </form>
+
+        <div id="order-confirmation" class="order-confirm is-hidden" role="status" aria-live="polite">
+          <p class="order-confirm__title">模擬兌換單已建立（無實際扣款與外傳）</p>
+          <div id="order-summary-body" style="display:grid;gap:0.25rem;"></div>
+        </div>
+      </section>
+
+      <section id="orders-history" class="orders-history is-hidden" aria-labelledby="history-title">
+        <h2 id="history-title" style="font-size:1.35rem;">最近模擬兌換紀錄（本機）</h2>
+        <ul id="orders-history-list" class="orders-history__list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>藍白小鎮-淡大店｜淡江大學商學館／商管大樓旁</p>
+      <p class="site-footer__meta">地址：251 新北市淡水區中興里英專路 151 號｜電話：02 2623 1061｜本頁兌換下單為瀏覽器模擬練習，不會實際扣款。</p>
+    </div>
+  </footer>
+
+  <!-- Store Side Drawer -->
+  <div id="store-drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="store-drawer" class="drawer" aria-hidden="true" aria-labelledby="drawer-title">
+    <div class="drawer__header">
+      <div>
+        <h2 id="drawer-title" class="drawer__title">藍白小鎮-淡大店</h2>
+        <div class="hero__meta" style="margin-top: 0.35rem; margin-bottom: 0;">
+          <span class="status-badge" data-store-status>營業狀態確認中</span>
+          <span>4.6 / 5（285 則）</span>
+        </div>
+      </div>
+      <button id="store-drawer-close" type="button" class="drawer__close" aria-label="關閉門市資訊面板">×</button>
+    </div>
+    <div class="drawer__body">
+      <div class="drawer__section">
+        <h3>基本資訊</h3>
+        <dl class="info-list">
+          <div><dt>地址</dt><dd>251 新北市淡水區中興里英專路 151 號（淡江大學內、商學館／商管大樓旁）</dd></div>
+          <div><dt>電話</dt><dd><a href="tel:0226231061">02 2623 1061</a></dd></div>
+          <div><dt>營業時間</dt><dd>週一至週五 10:00–18:00；週六 11:00–17:00；週日公休</dd></div>
+          <div><dt>官方粉專</dt><dd><a href="https://www.facebook.com/sidibousaidtaiwan" target="_blank" rel="noopener noreferrer">Facebook（sidibousaidtaiwan）</a></dd></div>
+        </dl>
+      </div>
+      <div class="drawer__section btn-row">
+        <a class="btn-secondary" href="index.html">回品牌首頁</a>
+        <a class="btn-primary" href="game.html">玩採收遊戲</a>
+      </div>
+    </div>
+  </aside>
+
+  <script src="store.js" defer></script>
+  <script src="redeem.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="藍白小鎮-淡大店採收互動體驗：手摘熟成咖啡果實、裝車並穿越路線迷宮送達淡大店，累積可兌換金額。">
+  <title>採收與運送遊戲｜藍白小鎮-淡大店</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <div class="brand-group">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span>藍白小鎮-淡大店</span>
+        </a>
+        <button type="button" class="brand__info-btn" data-open-drawer aria-controls="store-drawer">門市資訊</button>
+      </div>
+      <nav class="site-nav" aria-label="主要導覽">
+        <a class="nav-link" href="index.html">品牌首頁</a>
+        <a class="nav-link" href="index.html#menu">店內菜單</a>
+        <a class="nav-link" href="game.html" aria-current="page">採收遊戲</a>
+        <a class="nav-link" href="redeem.html">兌換咖啡</a>
+        <a class="balance-pill" href="redeem.html" aria-label="前往兌換頁面查看目前可兌換餘額">
+          <span>可兌換</span>
+          <strong class="tabular-nums" data-balance>0</strong>
+          <span>元</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="wrap page-hero__inner">
+        <div>
+          <p class="eyebrow">採收與運送體驗</p>
+          <h1 class="page-title">從莊園採收，送達淡大店</h1>
+          <p class="page-hero__lead">第一階段手摘熟成紅果並以採收籃接住掉落果實；裝載上車後，第二階段沿著路線圖送達藍白小鎮-淡大店。累積金額自動保存，可於兌換頁模擬兌換咖啡豆。</p>
+        </div>
+        <div class="btn-row">
+          <button id="start-round-btn" type="button" class="btn-primary">開始新局（60 秒）</button>
+          <button id="reset-round-btn" type="button" class="btn-secondary">重置</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap game-section" aria-labelledby="phase-title">
+      <div class="game-topbar">
+        <div>
+          <h2 id="phase-title" class="game-heading">
+            <span id="phase-badge" class="phase-label">第一階段</span>
+            <span id="phase-title-text">咖啡果實採收</span>
+          </h2>
+        </div>
+        <div class="beans__unit">單局上限 <strong class="tabular-nums">200</strong> 元｜貨斗容量 <strong class="tabular-nums">18</strong> 顆</div>
+      </div>
+
+      <!-- 第一階段：採收舞台 + 裝載面板 -->
+      <div id="phase-1-container" class="game-layout">
+        <div>
+          <div class="hud-grid">
+            <div class="hud-cell">
+              <div class="hud-cell__label">剩餘時間</div>
+              <div id="timer-display" class="hud-cell__val tabular-nums">60s</div>
+            </div>
+            <div class="hud-cell">
+              <div class="hud-cell__label">籃子暫存</div>
+              <div class="hud-cell__val tabular-nums"><span id="basket-count">0</span> <span class="hud-cell__sub">顆</span></div>
+            </div>
+            <div class="hud-cell">
+              <div class="hud-cell__label">貨斗裝載</div>
+              <div class="hud-cell__val tabular-nums"><span id="truck-count">0</span> <span class="hud-cell__sub">/ 18 顆</span></div>
+            </div>
+            <div class="hud-cell hud-cell--highlight">
+              <div class="hud-cell__label">本局預估</div>
+              <div class="hud-cell__val tabular-nums"><span id="round-value">0</span> <span class="hud-cell__sub">/ 200 元</span></div>
+            </div>
+          </div>
+
+          <div id="harvest-stage" class="harvest-stage" aria-label="咖啡樹採收區域">
+            <!-- 極簡植物向量背景 -->
+            <svg class="stage-decor" viewBox="0 0 800 410" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="0" y1="271" x2="800" y2="271" stroke="#C9BFAE" stroke-width="1"/>
+              <line x1="40" y1="305" x2="120" y2="305" stroke="#CFC4B1" stroke-width="1"/>
+              <line x1="650" y1="322" x2="755" y2="322" stroke="#CFC4B1" stroke-width="1"/>
+              <circle cx="695" cy="68" r="24" fill="#F2EAD8" stroke="#DED4BF" stroke-width="1"/>
+            </svg>
+
+            <!-- 編輯風咖啡樹 SVG -->
+            <svg class="stage-tree" viewBox="0 0 420 290" aria-hidden="true">
+              <!-- 樹幹 -->
+              <path d="M198 288 C200 228, 202 185, 204 148 L216 148 C218 188, 220 228, 224 288 Z" fill="#6E5A47"/>
+              <path d="M204 176 L165 135 M215 168 L256 128" stroke="#6E5A47" stroke-width="5" stroke-linecap="round"/>
+              <!-- 葉冠層次 -->
+              <ellipse cx="210" cy="112" rx="118" ry="74" fill="#5D7360" opacity="0.92"/>
+              <ellipse cx="148" cy="128" rx="64" ry="48" fill="#4E6351" opacity="0.94"/>
+              <ellipse cx="272" cy="126" rx="68" ry="46" fill="#4E6351" opacity="0.94"/>
+              <ellipse cx="210" cy="84" rx="88" ry="52" fill="#6C826E" opacity="0.92"/>
+              <!-- 細線枝葉紋理 -->
+              <path d="M135 110 C150 92, 175 94, 190 108 M235 98 C252 84, 276 88, 290 104 M175 68 C192 56, 218 56, 236 68" fill="none" stroke="#8DA18E" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+
+            <!-- 採收籃 SVG -->
+            <div id="player-basket" class="basket" style="left: 50%;">
+              <svg width="64" height="36" viewBox="0 0 64 36" aria-hidden="true">
+                <path d="M6 6 H58 L51 32 H13 Z" fill="#7D6248" stroke="#4F3C2B" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="12" y1="15" x2="52" y2="15" stroke="#4F3C2B" stroke-width="1.5"/>
+                <line x1="15" y1="24" x2="49" y2="24" stroke="#4F3C2B" stroke-width="1.5"/>
+                <line x1="22" y1="6" x2="24" y2="32" stroke="#4F3C2B" stroke-width="1.2"/>
+                <line x1="32" y1="6" x2="32" y2="32" stroke="#4F3C2B" stroke-width="1.2"/>
+                <line x1="42" y1="6" x2="40" y2="32" stroke="#4F3C2B" stroke-width="1.2"/>
+                <rect x="4" y="3" width="56" height="5" rx="2" fill="#5D4733"/>
+              </svg>
+              <span id="basket-badge" class="basket__count">0 顆</span>
+            </div>
+
+            <!-- 開始遮罩 -->
+            <div id="stage-overlay" class="stage-overlay">
+              <div class="stage-overlay__card">
+                <h3>準備開始採收</h3>
+                <p style="font-size:0.875rem;color:var(--color-muted);">點擊樹上的咖啡果實手摘，或移動採收籃接住掉落果實。熟成紅果價格最高。</p>
+                <ul class="legend-list">
+                  <li>
+                    <span class="legend-item"><span class="dot dot--unripe"></span>未熟青果</span>
+                    <span>手摘 3 元｜接住 2 元</span>
+                  </li>
+                  <li>
+                    <span class="legend-item"><span class="dot dot--ripe"></span>熟成紅果</span>
+                    <span><strong>手摘 12 元</strong>｜接住 6 元</span>
+                  </li>
+                  <li>
+                    <span class="legend-item"><span class="dot dot--overripe"></span>過熟深果</span>
+                    <span>接住 5 元</span>
+                  </li>
+                </ul>
+                <button id="overlay-start-btn" type="button" class="btn-primary">開始採收（60 秒）</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-controls">
+            <div>使用 <kbd class="kbd">←</kbd> <kbd class="kbd">→</kbd> 或拖曳滑鼠／觸控移動採收籃</div>
+            <div class="touch-controls">
+              <button id="move-left-btn" type="button" class="touch-btn" aria-label="向左移動採收籃">←</button>
+              <button id="move-right-btn" type="button" class="touch-btn" aria-label="向右移動採收籃">→</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="cargo-panel" aria-label="運送貨斗狀態">
+          <div class="cargo-panel__header">
+            <h3 class="cargo-panel__title">運送貨斗</h3>
+            <span id="truck-status-tag" class="status-badge">等待裝載</span>
+          </div>
+
+          <div class="cargo-meter">
+            <div class="cargo-meter__top">
+              <span>裝載進度</span>
+              <span id="truck-progress-text" class="tabular-nums">0 / 18 顆（0%）</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="truck-progressbar">
+              <div id="truck-progress-bar" class="progress-fill"></div>
+            </div>
+            <div style="font-size:0.8125rem;color:var(--color-muted);">
+              籃子暫存：<strong id="panel-basket-count" class="tabular-nums" style="color:var(--color-ink);">0</strong> 顆（預估 <strong id="panel-basket-value" class="tabular-nums" style="color:var(--color-primary);">0</strong> 元）
+            </div>
+          </div>
+
+          <div class="price-ref">
+            <div class="price-ref__title">採收價格對照（上限 200 元／局）</div>
+            <div class="legend-list">
+              <li>
+                <span class="legend-item"><span class="dot dot--unripe"></span>未熟青果</span>
+                <span>手摘 3 / 接住 2 元</span>
+              </li>
+              <li>
+                <span class="legend-item"><span class="dot dot--ripe"></span>熟成紅果</span>
+                <span>手摘 12 / 接住 6 元</span>
+              </li>
+              <li>
+                <span class="legend-item"><span class="dot dot--overripe"></span>過熟深果</span>
+                <span>接住 5 元</span>
+              </li>
+            </div>
+          </div>
+
+          <div class="cargo-actions">
+            <button id="load-truck-btn" type="button" class="btn-accent" disabled>裝載上車</button>
+            <button id="go-market-btn" type="button" class="btn-primary" disabled>出發送往淡大店</button>
+            <p class="cargo-hint">裝滿 18 顆，或時間結束且貨斗內有豆子即可出發進入路線迷宮。</p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- 第二階段：路線迷宮 -->
+      <div id="phase-2-container" class="maze-panel is-hidden">
+        <div class="maze-panel__header">
+          <div>
+            <h3 class="cargo-panel__title">莊園至藍白小鎮-淡大店路線圖</h3>
+            <p style="font-size:0.875rem;color:var(--color-muted);margin-top:0.25rem;">使用鍵盤方向鍵（↑ ↓ ← →）或右側方向鈕，將貨車從起點莊園送達終點藍白小鎮-淡大店。</p>
+          </div>
+          <div class="maze-cargo-tag tabular-nums">
+            本車載運：<strong id="maze-cargo-count">0</strong> 顆（預計入帳 <strong id="maze-cargo-value" style="color:var(--color-primary);">0</strong> 元）
+          </div>
+        </div>
+
+        <div class="maze-layout">
+          <div id="maze-grid" class="maze-grid" aria-label="9 乘 7 運送路線迷宮"></div>
+
+          <div class="dpad-wrap">
+            <div style="font-size:0.8125rem;font-weight:700;color:var(--color-muted);">方向控制</div>
+            <div class="dpad-grid">
+              <div></div>
+              <button type="button" data-dir="up" class="dpad-btn" aria-label="向上移動">↑</button>
+              <div></div>
+              <button type="button" data-dir="left" class="dpad-btn" aria-label="向左移動">←</button>
+              <button type="button" data-dir="down" class="dpad-btn" aria-label="向下移動">↓</button>
+              <button type="button" data-dir="right" class="dpad-btn" aria-label="向右移動">→</button>
+            </div>
+            <div class="dpad-legend">
+              <span>起點：莊園　／　終點：淡大店</span>
+              <span>灰色方格為林木、岩石或坡地障礙，需繞道前進。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <p>藍白小鎮-淡大店｜採收與運送互動體驗</p>
+      <p class="site-footer__meta">本遊戲累積之金額僅存於瀏覽器本機，用於兌換頁模擬練習，不會產生實際金流。</p>
+    </div>
+  </footer>
+
+  <!-- 送達結算彈窗 -->
+  <div id="settlement-modal" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <p class="eyebrow" style="margin-bottom:0;">運送完成</p>
+      <h3 id="modal-title">已送達藍白小鎮-淡大店</h3>
+      <p style="font-size:0.92rem;color:var(--color-muted);">
+        本次共將 <strong id="modal-cargo-count" class="tabular-nums" style="color:var(--color-ink);">0</strong> 顆咖啡果實順利送達門市。
+      </p>
+      <div class="modal-earn">
+        <span style="font-size:0.8rem;color:var(--color-muted);font-weight:700;">本趟入帳金額</span>
+        <span class="modal-earn__amount tabular-nums">+<span id="modal-earned">0</span> 元</span>
+        <span style="font-size:0.85rem;color:var(--color-muted);">目前可兌換總額：<strong id="modal-total-balance" class="tabular-nums" style="color:var(--color-ink);">0</strong> 元</span>
+      </div>
+      <div class="btn-row" style="justify-content:center;">
+        <button id="modal-play-again" type="button" class="btn-secondary">再採收一局</button>
+        <a id="modal-go-redeem" class="btn-primary" href="redeem.html">前往兌換咖啡豆</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Store Side Drawer -->
+  <div id="store-drawer-backdrop" class="drawer-backdrop"></div>
+  <aside id="store-drawer" class="drawer" aria-hidden="true" aria-labelledby="drawer-title">
+    <div class="drawer__header">
+      <div>
+        <h2 id="drawer-title" class="drawer__title">藍白小鎮-淡大店</h2>
+        <div class="hero__meta" style="margin-top: 0.35rem; margin-bottom: 0;">
+          <span class="status-badge" data-store-status>營業狀態確認中</span>
+          <span>4.6 / 5（285 則）</span>
+        </div>
+      </div>
+      <button id="store-drawer-close" type="button" class="drawer__close" aria-label="關閉門市資訊面板">×</button>
+    </div>
+    <div class="drawer__body">
+      <div class="drawer__section">
+        <h3>基本資訊</h3>
+        <dl class="info-list">
+          <div><dt>地址</dt><dd>251 新北市淡水區中興里英專路 151 號（淡江大學內、商學館／商管大樓旁）</dd></div>
+          <div><dt>電話</dt><dd><a href="tel:0226231061">02 2623 1061</a></dd></div>
+          <div><dt>營業時間</dt><dd>週一至週五 10:00–18:00；週六 11:00–17:00；週日公休</dd></div>
+          <div><dt>官方粉專</dt><dd><a href="https://www.facebook.com/sidibousaidtaiwan" target="_blank" rel="noopener noreferrer">Facebook（sidibousaidtaiwan）</a></dd></div>
+        </dl>
+      </div>
+      <div class="drawer__section btn-row">
+        <a class="btn-secondary" href="index.html">回品牌首頁</a>
+        <a class="btn-primary" href="redeem.html">前往兌換頁</a>
+      </div>
+    </div>
+  </aside>
+
+  <script src="store.js" defer></script>
+  <script src="game.js" defer></script>
+</body>
+</html>
